@@ -7,7 +7,8 @@ MagicOS. Two guests have been booted to a working UI:
 
 - **One UI 9.5 beta 2** (Galaxy S26 Ultra, S948B — image `oneui95-s948b`, set
   `oneui95-a16`) — the current, most complete target. WiFi and the rest of the
-  UI work; **calls / call audio do not work yet**.
+  UI work; **the SIM card is not recognised** (so no mobile data) and
+  **calls / call audio do not work**.
 - **ColorOS 17** (OPPO Find X9 Ultra IN 1105 — set `x9u-in-1105-a16`) — first
   booted on 2026-12-20; its fixes are kept in the current APK. WiFi, mobile data
   and the rest of the UI work; **calls / call audio do not work yet**.
@@ -49,7 +50,7 @@ The default incremental install can lose the package on a USB reset.
 
 | Guest | Image / set | Status |
 | --- | --- | --- |
-| One UI 9.5 beta 2 (S26 Ultra S948B) | `oneui95-s948b` / `oneui95-a16` | Boots to UI. Works: WiFi and the rest of the UI; status + nav bars on the physical panel, native brightness, charging pill, adb across boot, in-place return to MagicOS, About-phone device image, Hide My Device working with Vector 3120 — verified. **Does not work: calls / call audio** (in-call voice) |
+| One UI 9.5 beta 2 (S26 Ultra S948B) | `oneui95-s948b` / `oneui95-a16` | Boots to UI. Works: WiFi and the rest of the UI; status + nav bars on the physical panel, native brightness, charging pill, adb across boot, in-place return to MagicOS, About-phone device image, Hide My Device working with Vector 3120 — verified. **Does not work: SIM card is not recognised (no mobile data), calls / call audio** (in-call voice) |
 | ColorOS 17 (Find X9 Ultra IN 1105) | `x9u-in-1105-a16` | Boots to UI (Settings shows OPPO Find X9 Ultra, ColorOS 17.0.1). Works: WiFi, mobile data and the rest of the UI. **Does not work: calls / call audio** (in-call voice). Honor `IApexService` remap + wifi-apex fix; host helpers for guest lmkd, thermal guard, brightness bridge, 120 Hz, bloat trim |
 | AOSP 16 GSI (historical) | `lineage-a16` | Earlier experiment (2026-12-20), superseded by One UI 9.5 |
 
