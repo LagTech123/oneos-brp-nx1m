@@ -1,4 +1,4 @@
-# OneOS + One UI 9.5 on Honor Magic 7 Lite (BRP-NX1M)
+# OneOS on Honor Magic 7 Lite (BRP-NX1M)
 
 Working notes, patch scripts and a prebuilt patched APK for running a second
 Android system as an OneOS guest on the **Honor Magic 7 Lite** (BRP-NX1M /
