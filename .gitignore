@@ -1,0 +1,13 @@
+# build output / binaries (APKs are attached to Releases, not committed)
+*.apk
+*.idsig
+*.dex
+*.jar
+*.so
+*.img
+*.gz
+*.zip
+*.b64
+*.tar
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+This repository contains community porting notes and patch scripts for
+OneOS All Phones (https://github.com/ibrahem107890-commits/OneOS-All-phones),
+which is licensed under the Apache License, Version 2.0.
+
+The prebuilt APK distributed in this repository's Releases is a modified build
+of OneOS 0.5.64. It therefore includes OneOS material, including session
+scripts derived from OneLineage (https://github.com/WeWaffles/OneLineage) whose
+terms are described in the upstream OneOS NOTICE, and the Vector framework
+(https://github.com/JingMatrix/Vector). It is an unofficial build provided for
+personal/experimental use and is not an official OneOS release.
+
+OneOS, OneLineage, Vector, Samsung One UI, Google Android, HONOR MagicOS and
+all other names are the property of their respective owners. This project is
+not affiliated with or endorsed by any of them.
