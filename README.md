@@ -1,9 +1,14 @@
 # OneOS + One UI 9.5 on Honor Magic 7 Lite (BRP-NX1M)
 
 Working notes, patch scripts and a prebuilt patched APK for running a second
-Android system — **One UI 9.5 beta 2 (Galaxy S26 Ultra, S948B)** — as an OneOS
-guest on the **Honor Magic 7 Lite** (BRP-NX1M / HNBRP-Q1, Snapdragon 6 Gen 1,
-MagicOS 10, Android 16), returning in place to MagicOS.
+Android system as an OneOS guest on the **Honor Magic 7 Lite** (BRP-NX1M /
+HNBRP-Q1, Snapdragon 6 Gen 1, MagicOS 10, Android 16), returning in place to
+MagicOS. Two guests have been booted to a working UI:
+
+- **One UI 9.5 beta 2** (Galaxy S26 Ultra, S948B — image `oneui95-s948b`, set
+  `oneui95-a16`) — the current, most complete target.
+- **ColorOS 17** (OPPO Find X9 Ultra IN 1105 — set `x9u-in-1105-a16`) — first
+  booted on 2026-12-20; its fixes are kept in the current APK.
 
 This is an unofficial, community-style port built on
 [OneOS All Phones 0.5.64](https://github.com/ibrahem107890-commits/OneOS-All-phones)
@@ -38,6 +43,14 @@ adb install -r --no-incremental oneuifix25.apk
 
 The default incremental install can lose the package on a USB reset.
 
+## Guests tested
+
+| Guest | Image / set | Status |
+| --- | --- | --- |
+| One UI 9.5 beta 2 (S26 Ultra S948B) | `oneui95-s948b` / `oneui95-a16` | Boots to UI; status + nav bars on the physical panel, native brightness, charging pill, adb across boot, in-place return to MagicOS, About-phone device image, Hide My Device working with Vector 3120 — verified |
+| ColorOS 17 (Find X9 Ultra IN 1105) | `x9u-in-1105-a16` | Booted to UI (Settings shows OPPO Find X9 Ultra, ColorOS 17.0.1); Honor `IApexService` remap + wifi-apex fix; host helpers for guest lmkd, thermal guard, brightness bridge, 120 Hz, bloat trim |
+| AOSP 16 GSI (historical) | `lineage-a16` | Earlier experiment (2026-12-20), superseded by One UI 9.5 |
+
 ## What the APK does
 
 Everything is inside the APK — installing it and tapping **Update One UI 9.5**
@@ -66,6 +79,12 @@ Highlights of the fixes carried by `oneuifix25.apk`:
   adb kept alive across the guest boot, in-place return to MagicOS, WiFi.
 - **OneOS app fixes** — custom-ROM / GSI gate fixes, asset re-pinning so the
   patched guest scripts pass the app's integrity checks.
+- **ColorOS 17 support** — Honor `IApexService` transaction-code remap in the
+  ColorOS `framework_patched*.jar` files and `/product/apex` path normalization
+  in `services_patched.jar` (the fix for the `WifiInjector` NPE on first boot),
+  re-pinned into the `x9u-in-1105-a16` set. Host-side helpers used with
+  ColorOS 17 (guest `lmkd` socket bridge, thermal guard, brightness bridge,
+  120 Hz, bloat trim) are in `patches/host/`.
 
 Full technical detail, hashes and evidence are in [`docs/AGENTS.md`](docs/AGENTS.md)
 and [`docs/HANDOFF.md`](docs/HANDOFF.md).
@@ -75,8 +94,10 @@ and [`docs/HANDOFF.md`](docs/HANDOFF.md).
 1. On the Honor phone: enable USB debugging, get root (KernelSU / temporary
    root), and make sure `adb` works.
 2. `adb install -r --no-incremental oneuifix25.apk`, open the app, grant root.
-3. Add the One UI 9.5 guest image (S26 Ultra S948B, set `oneui95-a16`). The app
-   downloads the image and set files.
+3. Add a guest image — One UI 9.5 (S26 Ultra S948B, set `oneui95-a16`) or
+   ColorOS 17 (Find X9 Ultra IN 1105, set `x9u-in-1105-a16`). The app downloads
+   the image and set files. (The About-phone device image in step 6 applies to
+   the One UI 9.5 guest.)
 4. Tap **Update One UI 9.5** so the new `guest_prepare.sh` / `guest_runtime.sh`
    and the Vector 3120 bundle are staged.
 5. Tap **Boot One UI 9.5**. The guest boots to the One UI UI; returning in
@@ -102,7 +123,9 @@ OneOS 0.5.64 install that runs the `oneui95-s948b` / `oneui95-a16` guest. But
 the host-side fixes (status-bar composition, battery `online`, brightness,
 adb survival) were developed and verified only on the **Honor Magic 7 Lite
 (BRP-NX1M) with MagicOS 10.0.0.169**, and the About-phone image targets the
-S948B `com.android.settings`. On another phone or MagicOS build, expect OneOS
+S948B `com.android.settings`. The ColorOS 17 set fixes (Honor apex
+remap + wifi-apex normalization) are likewise specific to the Find X9 Ultra IN
+1105 image on this Honor host. On another phone or MagicOS build, expect OneOS
 itself to decide whether the guest boots; these fixes have not been tested
 there. Use at your own risk — keep a backup and know how to recover.
 
@@ -119,7 +142,10 @@ phone without a Play/OneOS release key.
   `BRP-NX1M-porting-checklist.md` (device limits, failed OxygenOS session).
 - `patches/` — Python scripts that patch the decoded OneOS APK, re-pin its
   assets and build the Vector 3120 module bundle (`patches/repin/`,
-  `patches/hmd/build_module3120.py`).
+  `patches/hmd/build_module3120.py`), plus host-side helpers used with the
+  guests (`patches/host/`: `thermal_guard.sh`, `lmkd_boot.c`,
+  `lmkd_guest.sh`, `gsocket.sh`, `brightness_bridge*.sh`, `gtrim.sh`,
+  `oneos_tweaks.sh`).
 - `port/` — BRP-NX1M port helpers (`make_brp_guest_prepare.py`,
   `guest_prepare_brp.sh`, `apk-assets/` checksum lists).
 - `scripts/` — device probe and setup shell scripts.
